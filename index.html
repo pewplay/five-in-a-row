@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Five in a Row</title>
+  <link rel="stylesheet" href="style.css">
+  <style>:root { --bg: #2a1e14; --accent: #e0a95a; }</style>
+</head>
+<body>
+  <main id="game-container">
+    <canvas id="game" aria-label="Five in a Row game area"></canvas>
+
+    <div class="topbar">
+      <button id="pause-btn" class="icon-btn" type="button" aria-label="Pause"></button>
+      <button id="mute-btn" class="icon-btn" type="button" aria-label="Mute"></button>
+    </div>
+
+    <!-- Menu / pausa / fine partita -->
+    <div id="overlay" class="overlay">
+      <div class="overlay-content">
+        <h1 id="overlay-title"></h1>
+        <p id="overlay-text"></p>
+        <div id="overlay-choices"></div>
+        <div id="overlay-buttons"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- Percorsi SEMPRE relativi: il gioco viene pubblicato in /<nome-repo>/play/ -->
+  <script>window.PP_INFO = {"howToPlay": "Tap an empty intersection to place your stone. Players alternate, black first. Make a line of five or more stones in any direction to win, and block your opponent's lines of three and four before they grow.", "controls": [{"input": "Tap / Click", "action": "Place a stone"}, {"input": "Arrow keys + Enter", "action": "Move the cursor and place"}, {"input": "Z", "action": "Undo"}, {"input": "Esc / P", "action": "Pause"}], "tips": ["An open three, with free points at both ends, must be blocked at once.", "Try to create two threats with a single stone: your opponent can stop only one.", "Play near the center early on to keep the most directions open.", "Diagonal lines are the easiest to overlook, for you and for the computer."]};</script>
+  <script src="kit.js"></script>
+  <script src="art.js"></script>
+  <script src="game.js"></script>
+</body>
+</html>

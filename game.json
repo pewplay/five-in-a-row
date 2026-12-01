@@ -1,0 +1,64 @@
+{
+  "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
+  "title": "Five in a Row",
+  "description": "Line up five stones on a 15×15 wooden board before your opponent does. Play the computer or a friend. Free Five in a Row in your browser.",
+  "about": "Five in a Row, also known as Gomoku, is a classic strategy game played on the lines of a wooden board, just like the stones of Go. Two players take turns placing a black or a white stone on any empty point, and the first to make an unbroken line of five, horizontally, vertically or diagonally, wins the game.\n\nThe rules take a minute to learn, but the tactics run deep. A line of three with both ends open forces your opponent to answer, and two threats at once usually decide the game. At the same time you must keep an eye on your opponent's lines and block them before they become unstoppable.\n\nPlay against the computer at three levels: Easy for relaxed games, Normal to learn blocking, or Hard for an opponent that attacks as well as it defends. You alternate colours from game to game, and black always moves first. You can also pass the device to a friend and play together on one screen.",
+  "howToPlay": "Tap an empty intersection to place your stone. Players alternate, black first. Make a line of five or more stones in any direction to win, and block your opponent's lines of three and four before they grow.",
+  "controls": [
+    {
+      "input": "Tap / Click",
+      "action": "Place a stone"
+    },
+    {
+      "input": "Arrow keys + Enter",
+      "action": "Move the cursor and place"
+    },
+    {
+      "input": "Z",
+      "action": "Undo"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause"
+    }
+  ],
+  "tips": [
+    "An open three, with free points at both ends, must be blocked at once.",
+    "Try to create two threats with a single stone: your opponent can stop only one.",
+    "Play near the center early on to keep the most directions open.",
+    "Diagonal lines are the easiest to overlook, for you and for the computer."
+  ],
+  "faq": [
+    {
+      "question": "Is Five in a Row free to play?",
+      "answer": "Yes. Five in a Row is free and runs in your browser with no download or account."
+    },
+    {
+      "question": "Do six stones in a row count?",
+      "answer": "Yes. Any line of five or more stones of the same colour wins the game."
+    },
+    {
+      "question": "Can I play with a friend?",
+      "answer": "Yes. Choose 2 players in the menu and take turns on the same device."
+    }
+  ],
+  "category": "Board",
+  "tags": [
+    "five in a row",
+    "gomoku",
+    "board game",
+    "strategy",
+    "two players"
+  ],
+  "author": "PewPlay",
+  "playMode": "SinglePlayer",
+  "orientation": "any",
+  "cover": "cover.jpg",
+  "screenshots": [
+    "screenshots/1.jpg",
+    "screenshots/2.jpg",
+    "screenshots/3.jpg"
+  ],
+  "added": "2026-12-01",
+  "draft": false
+}
