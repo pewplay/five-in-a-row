@@ -461,6 +461,29 @@
     };
   }
   function broadcast() { if (room) room.replaceState(snapshot()); }
+  /* Firebase RTDB deletes null and empty arrays/objects and stores
+     arrays as numeric-keyed objects: normalise everything received
+     in relay before use (indices preserved). */
+  function asArray(v) {
+    if (Array.isArray(v)) return v;
+    if (v && typeof v === 'object') {
+      var a = [];
+      Object.keys(v).forEach(function (k) { a[+k] = v[k]; });
+      for (var i = 0; i < a.length; i++) if (a[i] === undefined) a[i] = null;
+      return a;
+    }
+    return [];
+  }
+  function normalizeSnapshot(snap) {
+    snap.moves = asArray(snap.moves).map(function (m) { return asArray(m); });
+    snap.winLine = snap.winLine ? asArray(snap.winLine).map(function (c) { return asArray(c); }) : null;
+    snap.last = snap.last && typeof snap.last === 'object' ? snap.last : null;
+    snap.turn = snap.turn === 2 ? 2 : 1;
+    snap.blackSlot = snap.blackSlot === 1 ? 1 : 0;
+    snap.phase = snap.phase === 'end' ? 'end' : 'play';
+    snap.winner = typeof snap.winner === 'number' ? snap.winner : 0;
+    return snap;
+  }
   function hostReceive(m) {
     if (!room || !room.isHost || !S) return;
     if (m.k === 'move') applyMove(blackSlot === 1 ? 1 : 2, m.x, m.y);  // guest colour; validates turn and point
@@ -470,6 +493,7 @@
     if (!snap || snap.seq <= appliedSeq) return;
     if (room && room.isHost) { appliedSeq = snap.seq; return; }  // host is authoritative
     var wasEnd = G && G.phase === 'end';
+    snap = normalizeSnapshot(snap);
     appliedSeq = snap.seq; G = snap; blackSlot = snap.blackSlot;
     localLock = false; hintPoint = null;
     if (snap.last) sStone(snap.last.c);
