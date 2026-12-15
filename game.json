@@ -1,9 +1,9 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Five in a Row",
-  "description": "Line up five stones on a 15×15 wooden board before your opponent does. Play the computer or a friend. Free Five in a Row in your browser.",
-  "about": "Five in a Row, also known as Gomoku, is a classic strategy game played on the lines of a wooden board, just like the stones of Go. Two players take turns placing a black or a white stone on any empty point, and the first to make an unbroken line of five, horizontally, vertically or diagonally, wins the game.\n\nThe rules take a minute to learn, but the tactics run deep. A line of three with both ends open forces your opponent to answer, and two threats at once usually decide the game. At the same time you must keep an eye on your opponent's lines and block them before they become unstoppable.\n\nPlay against the computer at three levels: Easy for relaxed games, Normal to learn blocking, or Hard for an opponent that attacks as well as it defends. You alternate colours from game to game, and black always moves first. You can also pass the device to a friend and play together on one screen.",
-  "howToPlay": "Tap an empty intersection to place your stone. Players alternate, black first. Make a line of five or more stones in any direction to win, and block your opponent's lines of three and four before they grow.",
+  "description": "Line up five stones on a 15×15 wooden board before your opponent does. Play the computer, a friend or online. Free in your browser.",
+  "about": "Five in a Row, also known as Gomoku, is a classic strategy game played on the lines of a wooden board, just like the stones of Go. Two players take turns placing a black or a white stone on any empty point, and the first to make an unbroken line of five, horizontally, vertically or diagonally, wins the game.\n\nThe rules take a minute to learn, but the tactics run deep. A line of three with both ends open forces your opponent to answer, and two threats at once usually decide the game. At the same time you must keep an eye on your opponent's lines and block them before they become unstoppable.\n\nPlay against the computer at three levels: Easy for relaxed games, Normal to learn blocking, or Hard for an opponent that attacks as well as it defends. You alternate colours from game to game, and black always moves first. You can also pass the device to a friend and play together on one screen, or play online with a code — colours swap at every rematch.",
+  "howToPlay": "Tap an empty intersection to place your stone. Players alternate, black first. Make a line of five or more stones in any direction to win, and block your opponent's lines of three and four before they grow. The Hint button suggests a point.",
   "controls": [
     {
       "input": "Tap / Click",
@@ -14,8 +14,12 @@
       "action": "Move the cursor and place"
     },
     {
-      "input": "Z",
-      "action": "Undo"
+      "input": "Z / Undo button",
+      "action": "Take back a move"
+    },
+    {
+      "input": "Hint button",
+      "action": "Suggest a point"
     },
     {
       "input": "Esc / P",
@@ -39,7 +43,7 @@
     },
     {
       "question": "Can I play with a friend?",
-      "answer": "Yes. Choose 2 players in the menu and take turns on the same device."
+      "answer": "Yes. Choose 2 players to take turns on the same device, or Online to play a friend with a code."
     }
   ],
   "category": "Board",
@@ -48,16 +52,18 @@
     "gomoku",
     "board game",
     "strategy",
-    "two players"
+    "two players",
+    "online",
+    "multiplayer"
   ],
   "author": "PewPlay",
-  "playMode": "SinglePlayer",
+  "playMode": "Both",
   "orientation": "any",
-  "cover": "cover.jpg",
+  "cover": "cover.png",
   "screenshots": [
-    "screenshots/1.jpg",
-    "screenshots/2.jpg",
-    "screenshots/3.jpg"
+    "screenshots/1.png",
+    "screenshots/2.png",
+    "screenshots/3.png"
   ],
   "added": "2026-12-01",
   "draft": false
