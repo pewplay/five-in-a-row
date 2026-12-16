@@ -8,8 +8,12 @@
    alternate colours from game to game, as before, unless you pick a
    side. Shell rebuilt on the common PewPlay UI: vs Computer
    (Easy/Normal/Hard), 2 players on one device and Online (common
-   lobby, host arbitrates). Five in a Row is turn-based, so there is
-   no pewplay-net.js / latency rule 4a and no lag-test: the board is
+   lobby, host arbitrates). Zero-bar HUD in the game's own colours
+   (kaya wood, paper, vermilion): mode top-left, big stone-count
+   scoreboard top-centre, red fullscreen + pause/sound top-right
+   (also in the menu), mini ping bottom-left (online only, ping/pong
+   probes older clients simply ignore). Five in a Row is turn-based,
+   so there is no pewplay-net.js / latency rule 4a: the board is
    public, the guest sends only the point it wants to play and the
    host validates turn and point, then broadcasts the moves. */
 (function () {
@@ -70,7 +74,10 @@
 
   /* ---------- DOM ---------- */
   function $(id) { return document.getElementById(id); }
-  var startEl = $('start'), stageEl = $('stage'), hudEl = $('hud'), overlayEl = $('overlay');
+  var startEl = $('start'), stageEl = $('stage'), overlayEl = $('overlay');
+  var hudModeEl = $('hud-mode'), hudModeName = $('hud-mode-name'), scoreEl = $('scoreboard');
+  var sbNameB = $('sb-name-b'), sbNameW = $('sb-name-w'), sbCountB = $('sb-count-b'), sbCountW = $('sb-count-w');
+  var pingEl = $('ping'), pingMs = $('ping-ms'), btnFs = $('btn-fullscreen');
   var resultEl = $('result'), hintEl = $('hint'), recordEl = $('record'), boardEl = $('board');
   var hudTurn = $('hud-turn'), hudScore = $('hud-score'), hudLeft = $('hud-left');
   var undoBtn = $('btn-undo'), hintBtn = $('btn-hint');
@@ -88,6 +95,31 @@
   var againMe = false, againPeer = false;
   var lastPeerSeen = 0, lastPeerBeat = 0, beatTimer = 0, waitingShown = false, hiddenSince = 0;
   var timers = [];
+  var pingRtt = null, pingTimer = 0;
+  function showHud(on) {
+    hudModeEl.classList.toggle('hidden', !on);
+    scoreEl.classList.toggle('hidden', !on);
+    if (!on) { pingRtt = null; updatePing(); }
+  }
+  function updatePing() {
+    var show = playing && mode === 'online' && pingRtt != null;
+    pingEl.classList.toggle('hidden', !show);
+    if (show) {
+      var ms = Math.round(pingRtt);
+      pingMs.textContent = ms + ' ms';
+      pingEl.className = ms <= 150 ? '' : ms <= 400 ? 'warn' : 'bad';
+    }
+  }
+  function pingSend(m) { if (room && !room.sendDirect(m, { reliable: true })) room.send(m.k, m); }
+  function pingReceive(m) {
+    if (!m) return false;
+    if (m.k === 'ping') { pingSend({ k: 'pong', t: m.t }); return true; }
+    if (m.k === 'pong') {
+      if (m.t) { var r = performance.now() - m.t; pingRtt = pingRtt == null ? r : pingRtt + (r - pingRtt) * 0.4; updatePing(); }
+      return true;
+    }
+    return false;
+  }
   function after(sec, fn) { timers.push({ t: sec, fn: fn }); }
 
   var S = null;   // authoritative state (cpu / duo / online host)
@@ -311,6 +343,18 @@
       dot.style.top = ((h[1] + 0.5) * 100 / N) + '%';
       boardEl.appendChild(dot);
     });
+    for (var ci = 0; ci < N; ci++) {
+      var ct = document.createElement('span');
+      ct.className = 'coord coord-top'; ct.setAttribute('aria-hidden', 'true');
+      ct.textContent = 'ABCDEFGHIJKLMNO'[ci];
+      ct.style.left = ((ci + 0.5) * 100 / N) + '%';
+      boardEl.appendChild(ct);
+      var cl = document.createElement('span');
+      cl.className = 'coord coord-left'; cl.setAttribute('aria-hidden', 'true');
+      cl.textContent = String(N - ci);
+      cl.style.top = ((ci + 0.5) * 100 / N) + '%';
+      boardEl.appendChild(cl);
+    }
     var winSet = {};
     (v.winLine || []).forEach(function (c) { winSet[c[0] + '-' + c[1]] = true; });
     for (var y = 0; y < N; y++) for (var x = 0; x < N; x++) {
@@ -344,6 +388,14 @@
     }
     var blacks = 0, whites = 0;
     v.moves.forEach(function (m) { if (m[2] === 1) blacks++; else whites++; });
+    hudModeName.textContent = mode === 'cpu' ? 'vs Computer · ' + LEVELS[level]
+      : mode === 'duo' ? '2 players' : 'Online';
+    sbNameB.textContent = nameOf(1) + ' ●';
+    sbNameW.textContent = nameOf(2) + ' ○';
+    sbCountB.textContent = blacks;
+    sbCountW.textContent = whites;
+    scoreEl.classList.toggle('turn-black', v.phase === 'play' && v.turn === 1);
+    scoreEl.classList.toggle('turn-white', v.phase === 'play' && v.turn === 2);
     hudTurn.textContent = v.phase !== 'play' ? 'Game over'
       : MARKS[v.turn] + ' ' + nameOf(v.turn) + (myTurn() && mode !== 'duo' ? ' — your turn' : ' to play');
     hudScore.textContent = '● ' + blacks + ' · ○ ' + whites + ' stones';
@@ -398,6 +450,7 @@
   });
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape' || e.key === 'p' || e.key === 'P') {
+      if (e.key === 'Escape' && fsElement()) return; // Esc leaves fullscreen, no pause
       if (panelOpen && paused) { hidePanel(); e.preventDefault(); return; }
       if (playing && !panelOpen) { pauseGame(); e.preventDefault(); }
       return;
@@ -485,6 +538,7 @@
     return snap;
   }
   function hostReceive(m) {
+    if (pingReceive(m)) return;
     if (!room || !room.isHost || !S) return;
     if (m.k === 'move') applyMove(blackSlot === 1 ? 1 : 2, m.x, m.y);  // guest colour; validates turn and point
     else if (m.k === 'again') { againPeer = true; checkRematch(); }
@@ -527,7 +581,7 @@
     lastPeerSeen = performance.now(); lastPeerBeat = 0; beatTimer = 0;
     store('played', (store('played') || 0) + 1);
     startEl.classList.add('hidden');
-    stageEl.classList.remove('hidden'); hudEl.classList.remove('hidden');
+    stageEl.classList.remove('hidden'); showHud(true);
     hidePanel();
     if (r.isHost) {
       resetGame();
@@ -540,7 +594,8 @@
       if (!m || m.mine) return;
       lastPeerSeen = performance.now();
       var d = m.d || m;
-      if (!d.k && m.type) d = { k: m.type, x: d.x, y: d.y };
+      if (!d.k && m.type) d = { k: m.type, x: d.x, y: d.y, t: d.t };
+      if (pingReceive(d)) return;
       hostReceive(d);
     }
     r.on('event', onMsg);
@@ -577,7 +632,7 @@
     }
     store('played', played + 1);
     startEl.classList.add('hidden');
-    stageEl.classList.remove('hidden'); hudEl.classList.remove('hidden');
+    stageEl.classList.remove('hidden'); showHud(true);
     hidePanel();
     resetGame();
     render();
@@ -587,7 +642,7 @@
     leaveOnline();
     playing = false; paused = false; hintPoint = null; timers = []; cpuToken++;
     hidePanel();
-    stageEl.classList.add('hidden'); hudEl.classList.add('hidden');
+    stageEl.classList.add('hidden'); showHud(false);
     startEl.classList.remove('hidden');
     updateRecord();
   }
@@ -640,6 +695,31 @@
     window.PewPlayLobby.open({ game: GAME_ID, max: 2, title: 'Play online', gameTitle: 'Five in a Row', onReady: startOnline, onCancel: openMenu });
   });
   $('btn-pause').addEventListener('click', function (e) { e.currentTarget.blur(); pauseGame(); });
+  // fullscreen: red button inside the game, menu included.
+  // iPhone Safari has no element fullscreen: the button stays hidden.
+  // If the request is refused (iframe without allowfullscreen) it hides.
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var el = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (el.requestFullscreen || el.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function (e) {
+    e.currentTarget.blur(); sClick();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var el = document.documentElement;
+        pr = el.requestFullscreen ? el.requestFullscreen() : el.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
   var soundBtn = $('btn-sound');
   function syncSound() {
     soundBtn.setAttribute('aria-pressed', String(!muted));
@@ -673,6 +753,8 @@
     if (mode === 'online' && room && playing) {
       beatTimer -= dt;
       if (beatTimer <= 0) { beatTimer = 2; try { room.setMine({ t: Date.now() }); } catch (e) {} }
+      pingTimer -= dt;
+      if (pingTimer <= 0) { pingTimer = 2; pingSend({ k: 'ping', t: performance.now() }); }
       var v = view();
       var silent = (now - lastPeerSeen) / 1000;
       if (silent > 30 && v && v.phase === 'play') { leftAlone('Your rival lost the connection or closed the game.'); lastPeerSeen = now; }
