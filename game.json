@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Five in a Row",
-  "description": "Line up five stones on a 15×15 wooden board before your opponent does. Play the computer, a friend on one screen or online. Free in your browser.",
-  "about": "Five in a Row, also known as Gomoku, is a classic strategy game played on the lines of a wooden board, just like the stones of Go. Two players take turns placing a black or a white stone on any empty point, and the first to make an unbroken line of five, horizontally, vertically or diagonally, wins the game.\n\nThe rules take a minute to learn, but the tactics run deep. A line of three with both ends open forces your opponent to answer, and two threats at once usually decide the game. At the same time you must keep an eye on your opponent's lines and block them before they become unstoppable.\n\nPlay against the computer at three levels: Easy for relaxed games, Normal to learn blocking, or Hard for an opponent that attacks as well as it defends. You alternate colours from game to game unless you pick black or white, and black always moves first. Undo takes back a move and Hint suggests a point with the reason. You can also pass the device to a friend and play together on one screen, or play online with a code or a quick match — colours swap at every rematch. The board is framed by coordinates A–O and 15–1, the stone counts and whose turn it is sit in the scoreboard at the top, and the red button top-right opens fullscreen.",
-  "howToPlay": "Tap an empty intersection to place your stone, or move with the arrow keys and press Enter. Players alternate, black first. Make a line of five or more stones in any direction to win, and block your opponent's lines of three and four before they grow. Undo (Z) takes back a move against the computer or a friend; Hint suggests a point. Online, the small ping readout sits bottom-left.",
+  "seoTitle": "Five in a Row: Free Gomoku Online, 2 Player",
+  "description": "Five in a Row (Gomoku) free online: line up five stones on a 15×15 board against the computer, a friend on one screen or an online rival.",
+  "about": "Five in a Row, also known as Gomoku, is a classic strategy game played on the lines of a wooden board, just like the stones of Go. Two players take turns placing a black or a white stone on any empty point, and the first to make an unbroken line of five, horizontally, vertically or diagonally, wins the game.\n\nThe rules take a minute to learn, but the tactics run deep. A line of three with both ends open forces your opponent to answer, and two threats at once usually decide the game. At the same time you must keep an eye on your opponent's lines and block them before they become unstoppable.\n\nPlay against the computer at three levels: Easy for relaxed games, Normal to learn blocking, or Hard for an opponent that attacks as well as it defends. You alternate colours from game to game unless you pick black or white, and black always moves first. Undo takes back a move and Hint suggests a point with the reason. You can also pass the device to a friend and play together on one screen, or play online with a code or a quick match — colours swap at every rematch. The board is framed by coordinates A–O and 15–1, and the stone counts and whose turn it is sit in the scoreboard at the top.",
+  "howToPlay": "Five in a Row, also called Gomoku, asks you to line up five stones before your opponent does. Tap an empty intersection to place a stone, or move with the arrow keys and press Enter. Players take turns, and black always moves first. Stones can go on any empty point.\n\nAn unbroken line of five or more stones, horizontal, vertical or diagonal, wins the game. Block your opponent's lines of three and four before they grow. Undo takes back a move against the computer or a friend, and Hint suggests a point with the reason. Play the computer on Easy, Normal or Hard, share one device, or play online with a code or quick match. Online, colours swap at every rematch.",
   "controls": [
     {
       "input": "Tap / Click",
@@ -37,6 +38,14 @@
     "Diagonal lines are the easiest to overlook, for you and for the computer."
   ],
   "faq": [
+    {
+      "question": "What are the rules of Five in a Row?",
+      "answer": "Two players alternate placing black and white stones on empty intersections, with black first. The first unbroken line of five or more in any direction wins."
+    },
+    {
+      "question": "Can you play Five in a Row against the computer?",
+      "answer": "Yes. Choose Easy for a relaxed game, Normal to practise blocking or Hard for an opponent that attacks as well as it defends. Undo and Hint are there to help."
+    },
     {
       "question": "Is Five in a Row free to play?",
       "answer": "Yes. Five in a Row is free and runs in your browser with no download or account."
